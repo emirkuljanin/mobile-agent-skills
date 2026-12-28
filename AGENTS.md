@@ -2,6 +2,7 @@
 
 Playbooks for AI coding agents, plus a small installer. `README.md` explains the use.
 
+- This is the one source for several projects. A general improvement is made here first, never only in a project's copy. What's true for one project stays in that project.
 - One skill is `skills/<group>/<name>/SKILL.md`. The name is unique across all groups.
 - The front matter has `name`, `description` (what it covers, and "Use when …"), `group` and `origin` (`used`, `adapted` or `new`). Never write `used` for something that nobody has used in a real project.
 - A skill holds rules that are true for every project, under 120 lines. No project names, no version numbers that will be old in a month.

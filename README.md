@@ -24,6 +24,14 @@ Then open the project with your agent and say: *"Use the project-setup skill to 
 - `--templates` adds `AGENTS.md`, `CLAUDE.md` and `docs/`, only where they're missing.
 - Commit the installed files, so that every agent and every machine sees the same rules.
 
+## One source for all your projects
+This repository is the one place for the general skills. The projects get them from here and keep no version of their own:
+- **Better for every project?** Change the skill here first, then run `install.mjs` again in each project. Never only in one project's copy.
+- **Only true for one project?** That belongs in its `AGENTS.md`, its `docs/`, or a skill of its own with another name. When the two disagree, the project wins.
+- **Say in the project which commit of this repository it uses,** and read the changes before you update: a skill is a set of instructions for an agent.
+
+An update command that remembers the version doesn't exist yet. The QA process, the push gate and what happens with review findings work the same way, from [agent-confidence](https://github.com/emirkuljanin/agent-confidence).
+
 ## Which tool reads what
 | Tool | Skills folder | Project rules |
 |---|---|---|
@@ -89,7 +97,6 @@ Looked up in the tools' documentation in December 2026, and tried only with Clau
 | [swiftui](skills/ios/swiftui/SKILL.md) | Screen pattern, state ownership, identity, accessibility | new |
 
 ## Make them yours
-- Skills hold what's true for **every** project. What's special about one app goes in its `AGENTS.md` and `docs/`.
 - Did an agent get the same thing wrong twice? Fix the skill here, and install again.
 - After using a **new** skill in a real project, correct it and change its origin to `used`.
 - Keep a skill under 120 lines. The agent reads all of it each time.
