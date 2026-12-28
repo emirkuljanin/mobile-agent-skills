@@ -1,0 +1,12 @@
+# Working on this repository
+
+Playbooks for AI coding agents, plus a small installer. `README.md` explains the use.
+
+- One skill is `skills/<group>/<name>/SKILL.md`. The name is unique across all groups.
+- The front matter has `name`, `description` (what it covers, and "Use when …"), `group` and `origin` (`used`, `adapted` or `new`). Never write `used` for something that nobody has used in a real project.
+- A skill holds rules that are true for every project, under 120 lines. No project names, no version numbers that will be old in a month.
+- Write plainly: what to do, then why in half a sentence. Mark what isn't verified.
+- A new skill also gets a row in the README.
+- `lib/copy.mjs` is the same file as in agent-confidence. Change both.
+- Check: `node --test tests/*.test.mjs`
+- No secrets, no personal data, nothing about a real user or device.
