@@ -77,10 +77,12 @@ Looked up in the tools' documentation in December 2026, and tried only with Clau
 ### Android
 | Skill | Use it for | Origin |
 |---|---|---|
+| [android-adaptive](skills/android/android-adaptive/SKILL.md) | Resizing, split screen, tablets, hinges and state continuity | new |
 | [android-architecture](skills/android/android-architecture/SKILL.md) | Modules, layers, seams for platform features, wiring | used |
 | [android-background-work](skills/android/android-background-work/SKILL.md) | WorkManager, Doze, reminders, finding a missing run | used |
 | [android-ble](skills/android/android-ble/SKILL.md) | BluetoothGatt: permissions, order, status 133, bonding | used |
 | [android-build-and-ci](skills/android/android-build-and-ci/SKILL.md) | Gradle, ktlint, detekt, Lint, GitHub Actions, red builds | used |
+| [android-navigation-3](skills/android/android-navigation-3/SKILL.md) | Typed destinations, tab history, Back, deep links and adaptive scenes | new |
 | [android-secure-storage](skills/android/android-secure-storage/SKILL.md) | Keystore, backups, screens with secrets | used |
 | [android-testing](skills/android/android-testing/SKILL.md) | Robolectric, screenshots, adb, device checklists | used |
 | [compose-ui](skills/android/compose-ui/SKILL.md) | Screen pattern, recomposition, insets, charts, accessibility | used |
