@@ -66,6 +66,7 @@ Looked up in the tools' documentation in December 2026, and tried only with Clau
 |---|---|---|
 | [app-translations](skills/mobile/app-translations/SKILL.md) | Texts, plurals, formats and checks in both apps | used |
 | [feature-parity](skills/mobile/feature-parity/SKILL.md) | The same behaviour in two native apps, with shared test cases | new |
+| [on-device-scanning](skills/mobile/on-device-scanning/SKILL.md) | Barcode and text capture, camera permissions, manual entry and offline checks | new |
 
 ### Kotlin
 | Skill | Use it for | Origin |
