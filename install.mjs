@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Copies skills into a project. Needs Node 18 or newer, and nothing else.
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { copyAll, filesIn, list, merge, options, readLock, report } from "./lib/copy.mjs";
@@ -78,7 +78,8 @@ function main() {
   }), o["dry-run"]);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Real paths, so that it also runs when it is started through a link.
+if (existsSync(process.argv[1] ?? "") && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   try {
     main();
   } catch (error) {

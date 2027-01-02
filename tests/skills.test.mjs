@@ -1,7 +1,7 @@
 // node --test tests/
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -162,6 +162,8 @@ test("check, outdated and update", () => {
     const checked = tool("check");
     assert.equal(checked.status, 1);
     assert.match(checked.out, /edited {3}\.claude\/skills\/kotlin-testing\/SKILL\.md\nmissing {2}\.claude\/skills\/kotlin-conventions/);
+    symlinkSync(project, join(temp, "link"), "junction");
+    assert.equal(node(join(temp, "link/.agents/mobile-agent-skills.mjs"), "check").status, 1, "also through a link");
     assert.match(tool("update").out, /Kept, because your version is different \(1\)/);
     assert.match(readFileSync(skill("kotlin-testing"), "utf8"), /Only here/);
     assert.equal(tool("check").status, 1, "still noticed after the update");
