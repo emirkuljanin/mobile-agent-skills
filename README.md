@@ -90,6 +90,7 @@ Looked up in the tools' documentation in December 2026, and tried only with Clau
 ### iOS and Swift
 | Skill | Use it for | Origin |
 |---|---|---|
+| [ios-adaptive](skills/ios/ios-adaptive/SKILL.md) | iPad, iPhone Duo, Split View, size classes and the fold | new |
 | [ios-architecture](skills/ios/ios-architecture/SKILL.md) | Layers, Swift packages, seams, lifecycle | new |
 | [ios-background-work](skills/ios/ios-background-work/SKILL.md) | BGTaskScheduler, and why nothing runs | adapted |
 | [ios-ble](skills/ios/ios-ble/SKILL.md) | CoreBluetooth: lifetime, connecting, restoration | adapted |

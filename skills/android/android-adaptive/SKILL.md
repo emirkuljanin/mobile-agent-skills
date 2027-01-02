@@ -15,6 +15,7 @@ Use the project's UI stack and existing design system. [Android's adaptive guida
 - Measure the current app window for navigation and the actual parent constraints for individual components. Re-evaluate when the window changes. A tablet in split screen may have less room than a phone.
 - Use window size classes for major layout changes. Account for short windows, font scale, system bars, display cutouts, caption bars and keyboard insets. Check the usable width after a rail or drawer is present.
 - Define a minimum usable width for each pane. Switch to one scrolling column when two panes cannot fit. Keep text and form widths readable on very wide displays. Give large grids more columns where useful.
+- Android counts a window as compact below 600 dp wide, medium from 600, and expanded from 840. Its height is compact below 480 dp: a phone on its side is wide but low, so check that every rail item fits before you swap the bottom bar for a rail.
 - Pick a navigation bar, rail or drawer to fit the space. Keep destinations, labels, selection and the main action consistent. Avoid orientation locks and fixed aspect ratios as layout fixes.
 
 ## Keep one model of the user's work
@@ -30,6 +31,8 @@ Use the project's UI stack and existing design system. [Android's adaptive guida
 - Keep text, controls and dialogs within usable regions. Consider a preview above the fold and controls below in tabletop posture. Preserve a single-pane fallback when one region is too small.
 
 ## Check transitions as well as screenshots
+
+Sizes to cover: a phone (411 × 891 dp), a phone on its side, an unfolded square foldable (about 800 × 800), an 8-inch tablet upright and on its side, and a 10-inch tablet (1280 × 800). Screenshot tests can use these sizes without a device.
 
 1. Start on a compact window with a selected item, scrolling and a partially filled form. Resize to a wide window, then back. Keep the same selection, text and navigation history.
 2. Check landscape, narrow split screen, expanded width and large fonts with the keyboard open. Verify the primary action is reachable, all panes scroll as intended and focus order works with a keyboard.

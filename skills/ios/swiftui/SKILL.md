@@ -42,7 +42,7 @@ Never copy a parameter into `@State`: it's read only once.
 ## Layout
 - Respect the safe area. Bars: `safeAreaInset`, so that the last row isn't hidden.
 - Dynamic Type: system text styles, `ViewThatFits` or a changed layout for the largest sizes. No fixed heights around text.
-- Check the smallest iPhone, landscape, and iPad when you support it.
+- Check the smallest iPhone, landscape, and iPad when you support it. Wide windows and foldables: `ios-adaptive`.
 
 ## Theme
 Colours come from the asset catalog or the design system, with light and dark. No colour written in a screen. On newer iOS versions, bars and buttons get the system's look by themselves: don't draw your own copy of it.
