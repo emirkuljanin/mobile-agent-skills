@@ -20,17 +20,29 @@ node install.mjs ../my-app --templates
 
 Then open the project with your agent and say: *"Use the project-setup skill to fill in AGENTS.md. Ask me only what you can't find out."*
 
-- Run it again to update. **It never overwrites a file you changed**, unless you add `--force`. `--dry-run` shows what would happen.
+- **It never overwrites a file you changed**, unless you add `--force`. `--dry-run` shows what would happen.
+- Run it again with other groups or skills to add them. It remembers what you chose.
 - `--templates` adds `AGENTS.md`, `CLAUDE.md` and `docs/`, only where they're missing.
 - Commit the installed files, so that every agent and every machine sees the same rules.
 
+## Keep a project up to date
+The installer writes two files into the project: a lock file (`.agents/mobile-agent-skills.json`: the version, your choices and a hash of each file) and a small script beside it. Commit both. Then, in the project:
+
+```bash
+node .agents/mobile-agent-skills.mjs check       # offline: fails when a shared file was edited here or is missing
+node .agents/mobile-agent-skills.mjs outdated    # is there a newer version? Lists the new commits
+node .agents/mobile-agent-skills.mjs update      # installs the newest version, or a commit that you name
+```
+- **Read `git diff` after an update, before you commit:** a skill is a set of instructions for an agent.
+- An update adds and changes files, and removes what's no longer shared. A file that you edited stays as it is, and `check` goes on naming it.
+- Run `check` in CI or before a push. `outdated` and `update` need git and the network: they clone this repository into a temporary folder, and `update` runs its installer.
+
 ## One source for all your projects
 This repository is the one place for the general skills. The projects get them from here and keep no version of their own:
-- **Better for every project?** Change the skill here first, then run `install.mjs` again in each project. Never only in one project's copy.
-- **Only true for one project?** That belongs in its `AGENTS.md`, its `docs/`, or a skill of its own with another name. When the two disagree, the project wins.
-- **Say in the project which commit of this repository it uses,** and read the changes before you update: a skill is a set of instructions for an agent.
+- **Better for every project?** Change the skill here first, then run the update in each project. Never only in one project's copy.
+- **Only true for one project?** Write it in that project's `docs/skills/<skill name>.md`. Each skill tells the agent to read that file too, and that it wins. Rules that fit no shared skill go in `AGENTS.md`, or in a skill of the project's own with another name.
 
-An update command that remembers the version doesn't exist yet. The QA process, the push gate and what happens with review findings work the same way, from [agent-confidence](https://github.com/emirkuljanin/agent-confidence).
+The QA process, the push gate and what happens with review findings work the same way, from [agent-confidence](https://github.com/emirkuljanin/agent-confidence).
 
 ## Which tool reads what
 | Tool | Skills folder | Project rules |

@@ -8,6 +8,7 @@ Playbooks for AI coding agents, plus a small installer. `README.md` explains the
 - A skill holds rules that are true for every project, under 120 lines. No project names, no version numbers that will be old in a month.
 - Write plainly: what to do, then why in half a sentence. Mark what isn't verified.
 - A new skill also gets a row in the README.
-- `lib/copy.mjs` is the same file as in agent-confidence. Change both.
+- The line under a skill's title names the project's own file, `docs/skills/<name>.md`. A new skill needs it too.
+- `lib/copy.mjs` and `lib/project.mjs` are the same files as in agent-confidence. Change both. `project.mjs` gets copied into the projects, so it may import nothing but Node's own modules.
 - Check: `node --test tests/*.test.mjs`
 - No secrets, no personal data, nothing about a real user or device.

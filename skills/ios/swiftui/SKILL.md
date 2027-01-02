@@ -8,6 +8,8 @@ metadata:
 
 # SwiftUI
 
+> **This project's own rules** are in `docs/skills/swiftui.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Screen pattern
 ```
 Feature<X>/

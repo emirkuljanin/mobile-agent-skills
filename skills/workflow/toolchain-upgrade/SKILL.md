@@ -8,6 +8,8 @@ metadata:
 
 # Toolchain upgrades
 
+> **This project's own rules** are in `docs/skills/toolchain-upgrade.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Rules
 - **Its own change.** Never during a feature.
 - **Never one item alone** without checking what it's chained to.

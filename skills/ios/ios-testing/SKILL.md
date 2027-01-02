@@ -8,6 +8,8 @@ metadata:
 
 # iOS testing
 
+> **This project's own rules** are in `docs/skills/ios-testing.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 | Level | Runs on | Proves | Doesn't prove |
 |---|---|---|---|
 | Unit (Swift Testing) | Mac or simulator | rules, mappers, models | that iOS behaves as your fake does |

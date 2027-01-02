@@ -8,6 +8,8 @@ metadata:
 
 # Adaptive Android layouts
 
+> **This project's own rules** are in `docs/skills/android-adaptive.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 Use the project's UI stack and existing design system. [Android's adaptive guidance](https://developer.android.com/develop/adaptive-apps/guides/get-started-with-adaptive-apps) and [Google's adaptive skill](https://github.com/android/skills/blob/main/jetpack-compose/adaptive/SKILL.md) cover the platform APIs. This playbook is usable independently.
 
 ## Start with the available space

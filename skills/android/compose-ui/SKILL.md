@@ -8,6 +8,8 @@ metadata:
 
 # Compose UI
 
+> **This project's own rules** are in `docs/skills/compose-ui.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Screen pattern
 ```
 feature/<x>/

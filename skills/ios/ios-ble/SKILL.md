@@ -8,6 +8,8 @@ metadata:
 
 # BLE on iOS
 
+> **This project's own rules** are in `docs/skills/ios-ble.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 Same contract as on Android (`android-ble`): the transport only moves bytes, one app-wide owner opens links, and protocol and storage live above it.
 
 ## Basics

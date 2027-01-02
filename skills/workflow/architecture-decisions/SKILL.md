@@ -8,6 +8,8 @@ metadata:
 
 # Architecture decisions
 
+> **This project's own rules** are in `docs/skills/architecture-decisions.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 An ADR stops the next agent, or you in six months, from undoing a decision without knowing why it was made.
 
 ## Write one before coding when you

@@ -8,6 +8,8 @@ metadata:
 
 # Kotlin unit tests
 
+> **This project's own rules** are in `docs/skills/kotlin-testing.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Fakes over mocks
 - Each interface gets **one** shared fake (`FakeUserRepository`) in a test-only module or `testFixtures`. It holds state and behaves; it doesn't record a script of calls.
 - Add or extend the fake in the same change as the interface.

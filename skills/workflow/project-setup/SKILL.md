@@ -8,6 +8,8 @@ metadata:
 
 # Set up a project for AI agents
 
+> **This project's own rules** are in `docs/skills/project-setup.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 Goal: an agent that has never seen the project can read four files and do good work. Templates are in this skill collection's `templates/` folder.
 
 ## The files

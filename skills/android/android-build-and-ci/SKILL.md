@@ -8,6 +8,8 @@ metadata:
 
 # Android build and CI
 
+> **This project's own rules** are in `docs/skills/android-build-and-ci.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Gradle
 - Every version in `gradle/libs.versions.toml`. Plugins are declared once in the root with `apply false`, and applied by alias.
 - The JDK for Gradle is fixed (`gradle/gradle-daemon-jvm.properties`), so that every machine builds the same.

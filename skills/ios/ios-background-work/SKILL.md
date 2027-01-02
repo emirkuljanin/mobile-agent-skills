@@ -8,6 +8,8 @@ metadata:
 
 # Background work on iOS
 
+> **This project's own rules** are in `docs/skills/ios-background-work.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 **iOS decides if and when your code runs.** Design so that the app is right without it: refresh when the app opens, and treat a background run as a bonus.
 
 ## Choose

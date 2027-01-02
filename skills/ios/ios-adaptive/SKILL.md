@@ -8,6 +8,8 @@ metadata:
 
 # Adaptive iOS layouts
 
+> **This project's own rules** are in `docs/skills/ios-adaptive.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 Apple's own pages come first, because names and behaviour still change: [Preparing your app for iPhone Duo](https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo), [Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo) and the [tech talk](https://developer.apple.com/videos/play/tech-talks/111461/). The Android side is `android-adaptive`.
 
 ## Find out what the app gets

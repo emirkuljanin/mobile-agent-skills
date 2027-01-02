@@ -8,6 +8,8 @@ metadata:
 
 # On-device scanning
 
+> **This project's own rules** are in `docs/skills/on-device-scanning.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Decide what stays on the device
 
 - Check the project's data policy before choosing a decoder. Keep camera capture, recognition, parsing, lookup and storage separate. A barcode gives you a payload. Looking up a record is a separate operation.

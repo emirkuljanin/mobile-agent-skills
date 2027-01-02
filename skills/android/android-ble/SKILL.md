@@ -8,6 +8,8 @@ metadata:
 
 # BLE on Android
 
+> **This project's own rules** are in `docs/skills/android-ble.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 Tested in practice with one device on one phone. Other peripherals and vendors behave differently: treat the numbers as a start.
 
 ## Contract: keep the transport dumb

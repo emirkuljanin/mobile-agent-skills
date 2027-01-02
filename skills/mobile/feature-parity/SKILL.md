@@ -8,6 +8,8 @@ metadata:
 
 # Two native apps, one behaviour
 
+> **This project's own rules** are in `docs/skills/feature-parity.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 Without shared code, the same rule is written twice and drifts. What you share is the **spec and the examples**, not the implementation.
 
 ## Shared (one place, both apps follow it)

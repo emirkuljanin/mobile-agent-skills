@@ -8,6 +8,8 @@ metadata:
 
 # Texts and translations
 
+> **This project's own rules** are in `docs/skills/app-translations.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Rules
 - **No visible text in code**, screen reader texts included. Android: `res/values/strings.xml`, plus `values-<lang>/`. iOS: a String Catalog (`Localizable.xcstrings`).
 - Add every language **in the same change**. A missing key falls back silently, and nobody notices.

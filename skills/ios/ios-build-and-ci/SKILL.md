@@ -8,6 +8,8 @@ metadata:
 
 # iOS builds and CI
 
+> **This project's own rules** are in `docs/skills/ios-build-and-ci.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## The standard check on a Mac
 ```bash
 swiftlint --strict

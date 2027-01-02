@@ -3,13 +3,15 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { copyAll, filesIn, list, options, report } from "./lib/copy.mjs";
+import { copyAll, filesIn, list, merge, options, readLock, report } from "./lib/copy.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "skills");
 const usage = `node install.mjs <project folder> [options]
 
-  --groups kotlin,android   only these groups (default: all)
+The choices are saved in .agents/mobile-agent-skills.json. Later runs add to them, or repeat them when you give none.
+
+  --groups kotlin,android   only these groups (default the first time: all)
   --skills compose-ui       only these skills (adds to --groups when both are given)
   --tools claude,agents     where to put them (default: both)
                               agents = .agents/skills: Codex, Cursor, Copilot, Antigravity, Gemini CLI
@@ -19,18 +21,25 @@ const usage = `node install.mjs <project folder> [options]
   --force                   overwrite files that you changed in the project
   --list                    show all skills`;
 
+const source = "mobile-agent-skills";
 const folders = { agents: ".agents/skills", claude: ".claude/skills" };
 
 export function allSkills() {
   return readdirSync(root).flatMap((group) => readdirSync(join(root, group)).map((name) => ({ group, name })));
 }
 
-function choose({ groups, skills }) {
+function choose({ groups = [], skills = [] }) {
   const all = allSkills();
   for (const g of groups) if (!all.some((s) => s.group === g)) throw new Error(`No such group: ${g}`);
   for (const n of skills) if (!all.some((s) => s.name === n)) throw new Error(`No such skill: ${n}`);
   if (!groups.length && !skills.length) return all;
   return all.filter((s) => groups.includes(s.group) || skills.includes(s.name));
+}
+
+/** Saved choices without what this repository no longer has: its files are removed below, not an error. */
+function stillShared({ groups = [], skills = [], tools = [] }) {
+  const all = allSkills();
+  return { groups: groups.filter((g) => all.some((s) => s.group === g)), skills: skills.filter((n) => all.some((s) => s.name === n)), tools };
 }
 
 function main() {
@@ -46,10 +55,17 @@ function main() {
   const project = resolve(o._[0]);
   if (!existsSync(project) || !statSync(project).isDirectory()) throw new Error(`Not a folder: ${project}`);
   if (project === here) throw new Error("That's this repository. Give the folder of your app.");
-  const tools = o.tools ? list(o.tools) : Object.keys(folders);
+  const given = { groups: list(o.groups), skills: list(o.skills), tools: list(o.tools) };
+  choose(given); // stops at a typing mistake
+  const saved = readLock(project, source)?.choices;
+  const choices = merge(saved && stillShared(saved), given);
+  // Nothing chosen, now or before, means everything. Said by name, so that the next run knows it too.
+  if (!choices.groups.length && !choices.skills.length) choices.groups = [...new Set(allSkills().map((s) => s.group))].sort();
+  if (!choices.tools.length) choices.tools = Object.keys(folders).sort();
+  const { tools } = choices;
   for (const t of tools) if (!folders[t]) throw new Error(`Unknown tool: ${t} (use claude, agents)`);
 
-  const plan = choose({ groups: list(o.groups), skills: list(o.skills) }).flatMap(({ group, name }) =>
+  const plan = choose(choices).flatMap(({ group, name }) =>
     filesIn(join(root, group, name)).flatMap((file) =>
       tools.map((t) => ({ from: join(root, group, name, file), to: `${folders[t]}/${name}/${file}` }))));
   if (o.templates) {
@@ -58,8 +74,7 @@ function main() {
     }
   }
   report(copyAll({
-    project, plan, manifest: ".agents/mobile-agent-skills.json", source: "mobile-agent-skills",
-    force: o.force, dryRun: o["dry-run"],
+    project, root: here, plan, source, choices, force: o.force, dryRun: o["dry-run"],
   }), o["dry-run"]);
 }
 

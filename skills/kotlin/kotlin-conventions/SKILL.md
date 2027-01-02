@@ -8,6 +8,8 @@ metadata:
 
 # Kotlin conventions
 
+> **This project's own rules** are in `docs/skills/kotlin-conventions.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Coroutines
 - A `suspend` function is **safe to call from the main thread**. The class that blocks moves the work: `withContext(dispatcher) { … }`. The caller never has to know.
 - Dispatchers are constructor parameters with a default (`dispatcher: CoroutineDispatcher = Dispatchers.IO`), so that tests can control them.

@@ -8,6 +8,8 @@ metadata:
 
 # Android testing
 
+> **This project's own rules** are in `docs/skills/android-testing.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 | Level | Runs on | Proves | Doesn't prove |
 |---|---|---|---|
 | Unit (`kotlin-testing`) | JVM | rules, mappers, ViewModels | that Android behaves as your fake does |

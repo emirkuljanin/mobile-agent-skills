@@ -8,6 +8,8 @@ metadata:
 
 # Swift conventions
 
+> **This project's own rules** are in `docs/skills/swift-conventions.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 First look at the project's Swift version, language mode and **default actor isolation** (Xcode build settings or `Package.swift`). The same code can mean something different: with `MainActor` as the default, unmarked code runs on the main thread.
 
 ## Concurrency

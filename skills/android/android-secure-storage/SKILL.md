@@ -8,6 +8,8 @@ metadata:
 
 # Secure storage on Android
 
+> **This project's own rules** are in `docs/skills/android-secure-storage.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Where things go
 | What | Where |
 |---|---|

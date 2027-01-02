@@ -8,6 +8,8 @@ metadata:
 
 # Background work on Android
 
+> **This project's own rules** are in `docs/skills/android-background-work.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Choose
 | Need | Use |
 |---|---|

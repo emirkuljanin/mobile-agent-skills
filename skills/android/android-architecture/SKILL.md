@@ -8,6 +8,8 @@ metadata:
 
 # Android architecture
 
+> **This project's own rules** are in `docs/skills/android-architecture.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Layers
 `Composable → ViewModel → (use case) → Repository → data source (network, database, device)`
 

@@ -8,6 +8,8 @@ metadata:
 
 # Secrets and privacy
 
+> **This project's own rules** are in `docs/skills/secrets-and-privacy.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 Treat everything committed as published, also in a private repository: it gets cloned, forked and pasted into tools.
 
 ## 1. Make the table once per project (in AGENTS.md or docs/)

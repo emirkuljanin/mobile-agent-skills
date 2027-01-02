@@ -8,6 +8,8 @@ metadata:
 
 # Add a feature end to end
 
+> **This project's own rules** are in `docs/skills/add-feature.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 The owner should be able to say "build me a history screen" and get a finished, checked change **without being asked anything**, except at the hard stops.
 
 ## 0. Orient (read, don't ask)

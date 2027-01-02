@@ -8,6 +8,8 @@ metadata:
 
 # Releases and README
 
+> **This project's own rules** are in `docs/skills/release-and-readme.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 ## Versions
 - `MAJOR.MINOR.PATCH` for people: `versionName` on Android, `CFBundleShortVersionString` on iOS. Keep both apps on the same number when they ship the same features.
 - A build number that only goes up: `versionCode` and `CFBundleVersion`. Let CI set it.

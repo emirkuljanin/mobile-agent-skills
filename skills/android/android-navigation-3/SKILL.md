@@ -8,6 +8,8 @@ metadata:
 
 # Jetpack Navigation 3
 
+> **This project's own rules** are in `docs/skills/android-navigation-3.md`, if that file exists. Read it too: where the two disagree, it wins.
+
 Start with the project's navigation policy and pinned dependencies. Check [Android's Navigation 3 guide](https://developer.android.com/guide/navigation/navigation-3) and [Google's recipe index](https://github.com/android/skills/blob/main/navigation/navigation-3/SKILL.md) for the installed API. The project can use this playbook without installing another skill.
 
 ## Describe the history before writing the UI
